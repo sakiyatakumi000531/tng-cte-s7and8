@@ -8,25 +8,28 @@ use App\Models\Company;
 use App\Http\Requests\Product\StoreRequest;
 use App\Http\Requests\Product\UpdateRequest;
 
-// 単一責任のServiceクラス群
-use App\Services\Products\GetProductListWithCompaniesService;
-use App\Services\Products\StoreProductService;
-use App\Services\Products\UpdateProductService;
-use App\Services\Products\DeleteProductService;
+/*
+    Model ではなく、単一責任の Service クラス群で処理させる場合
+
+    use App\Services\Products\GetProductListWithCompaniesService;
+    use App\Services\Products\StoreProductService;
+    use App\Services\Products\UpdateProductService;
+    use App\Services\Products\DeleteProductService;
+*/
 
 class ProductController extends Controller
 {
     /**
      * 商品一覧・検索
      */
-    public function index(Request $request, GetProductListWithCompaniesService $service) {
-        // $request をそのまま丸ごと渡す
-        // $resultは配列
-        $result = $service($request);
+    public function index(Request $request) {
+
+        $products = Product::getList($request->all());
+        $companies = Company::getSelectBox();
 
         return view('products.index', [
-            'products'  => $result['products'],
-            'companies' => $result['companies'],
+            'products'  => $products,
+            'companies' => $companies,
         ]);
     }
 
@@ -45,9 +48,9 @@ class ProductController extends Controller
     /**
      * 商品新規登録(処理)
      */
-    public function store(StoreRequest $request, StoreProductService $service) {
-        // FormRequest でバリデーション済みの「配列」(FormRequest そのものではない)をサービスに渡す
-        $service($request->validated());
+    public function store(StoreRequest $request) {
+        // FormRequest でバリデーション済みの「配列」(FormRequest そのものではない)を引数として渡す
+        Product::storeProduct($request->validated());
 
         return redirect()->route('products.index');
     }
@@ -55,7 +58,7 @@ class ProductController extends Controller
     /**
      * 商品情報詳細
      */
-    public function show($id) {
+    public function show(int $id) {
         // web.phpで 「/products/{id}」 のように定義した場合、{id} の部分は自動的にコントローラメソッドの引数に割り当てられる
 
         // 指定されたIDで商品を検索。なれけば404ページを表示
@@ -68,7 +71,7 @@ class ProductController extends Controller
     /**
      * 商品情報編集(入力)
      */
-    public function edit(Request $request, $id) {
+    public function edit(int $id, Request $request) {
         // 指定されたIDで商品を検索。なれけば404ページを表示
         $product = Product::findOrFail($id);
 
@@ -86,9 +89,9 @@ class ProductController extends Controller
     /**
      * 商品情報編集(処理)
      */
-    public function update(UpdateRequest $request, $id, UpdateProductService $service) {
-        // $id と FormRequest でバリデーション済みの「配列」(FormRequest そのものではない)をサービスに渡す
-        $service($id, $request->validated());
+    public function update(int $id, UpdateRequest $request) {
+        // $id と FormRequest でバリデーション済みの「配列」(FormRequest そのものではない)を渡す
+        Product::updateProduct($id, $request->validated());
 
         // 検索条件を引き継いでリダイレクト
         // 検索条件の取得には$request->all()または$request->input()を使う。なければ空配列
@@ -99,9 +102,9 @@ class ProductController extends Controller
     /**
      * 商品削除
      */
-    public function destroy(Request $request, $id, DeleteProductService $service) {
-        // $id と $request をそのまま Service に渡す
-        $service($id, $request);
+    public function destroy(int $id, Request $request) {
+        // $id を渡す
+        Product::deleteProduct($id);
 
         // 前の検索条件を維持したindexページにリダイレクト
         return redirect()->route('products.index', $request->query());
