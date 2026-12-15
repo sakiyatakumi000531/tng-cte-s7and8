@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class Company extends Model
 {
-    // トレイト
+    // HasFactory トレイト をインポート
     use HasFactory;
 
     /**
@@ -23,5 +23,12 @@ class Company extends Model
      */
     public function products() {
         return $this->hasMany('App\Models\Product');
+    }
+
+    /**
+     *  メーカー名のセレクトボックスのリスト用のデータを取得する
+     */
+    public static function getSelectBox(): Collection {
+        return static::query()->select(['id', 'company_name'])->orderBy('id', 'asc')->get();
     }
 }
