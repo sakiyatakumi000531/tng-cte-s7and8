@@ -52,7 +52,7 @@ class ProductController extends Controller
         // FormRequest でバリデーション済みの「配列」(FormRequest そのものではない)を引数として渡す
         Product::storeProduct($request->validated());
 
-        return redirect()->route('products.index');
+        return redirect()->route('products.create');
     }
 
     /**
@@ -81,7 +81,7 @@ class ProductController extends Controller
         return view('products.edit', [
             'product'       => $product,
             'companies'     => $companies,
-            // 次(update())にPOST送信が控えているため、viewの引数でクエリパラメータの配列を変数に入れて渡し、editページのhiddenフィールドに埋め込む必要がある
+            // update()でPOST送信する際、隠しフィールドでリクエストボディとして送信し、リクエストURLをスッキリさせたい
             'query_params'  => $request->query(), // 検索条件の引き継ぎ用
         ]);
     }
@@ -93,10 +93,10 @@ class ProductController extends Controller
         // $id と FormRequest でバリデーション済みの「配列」(FormRequest そのものではない)を渡す
         Product::updateProduct($id, $request->validated());
 
-        // 検索条件を引き継いでリダイレクト
+        // 商品の id をルートパラメータ、検索条件をクエリパラメータとして引き継いでリダイレクト
         // 検索条件の取得には$request->all()または$request->input()を使う。なければ空配列
         $params = $request->input('back_params', []);
-        return redirect()->route('products.index', $params);
+        return redirect()->route('products.edit', array_merge(['id' => $id], $params));
     }
 
     /**
