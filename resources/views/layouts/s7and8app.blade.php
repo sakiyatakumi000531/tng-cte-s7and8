@@ -34,12 +34,14 @@
             @yield('content')
         </main>
 
-        <footer>
-            <form action = "{{ route('logout') }}" method = "POST">
-                @csrf
-                <button type = "submit" class = "btn btn-gray">ログアウト</button>
-            </form>
-        </footer>
+        @unless (request()->routeIs('login', 'register'))
+            <footer>
+                <form action = "{{ route('logout') }}" method = "POST">
+                    @csrf
+                    <button type = "submit" class = "btn btn-gray">ログアウト</button>
+                </form>
+            </footer>
+        @endunless
     </div>
 </body>
 
