@@ -8,8 +8,9 @@
 
 @section('content')
     <form action = "{{ route('products.store') }}" id = "create-form" method = "POST" enctype = "multipart/form-data">
-
-        @include('products.fields')
+        <table>
+            @include('products.fields')
+        </table>
 
         <!-- 新規登録ボタン -->
         <button type="submit" class = "btn btn-orange">新規登録</button>

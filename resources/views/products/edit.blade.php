@@ -15,7 +15,12 @@
             <input type = "hidden" name = "back_params[{{ $key }}]" value = "{{ $value }}">
         @endforeach
 
-        @include('products.fields')
+        <table>
+            <tr>
+                <th>ID.</th><td>{{ $product->id }}.</td>
+            </tr>
+            @include('products.fields')
+        </table>
 
         <!-- 更新ボタン -->
         <button type = "submit" class = "btn btn-orange">更新</button>
