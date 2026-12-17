@@ -14,12 +14,14 @@ return [
     */
 
     'required' => ':attributeは必須項目です。',
+    'confirmed' => ':attributeと確認用パスワードが一致しません。',
     'integer'  => ':attributeには整数を入力してください。',
     'string'   => ':attributeには文字列を入力してください。',
-    'exists'   => '選択された:attributeは正しくありません。',
+    'exists'   => '選択された:attributeは存在しません。',
     'numeric'  => ':attributeには数字を入力してください。',
     'image'    => ':attributeには画像ファイルをアップロードしてください。',
     'mimes'    => ':attributeには :values タイプのファイルを指定してください。',
+    'unique'   => 'その:attributeはすでに使用されています。',
 
     'max' => [
         'numeric' => ':attributeは :max 以下の数字にしてください。',
@@ -46,12 +48,15 @@ return [
     */
 
     'attributes' => [
+        'name'         => '名前',
+        'email'        => 'メールアドレス',
+        'password'     => 'パスワード',
         'company_id'   => 'メーカー',
         'product_name' => '商品名',
         'price'        => '価格',
         'stock'        => '在庫数',
         'comment'      => 'コメント',
-        'img_path'     => '商品画像',
+        'img'     => '商品画像',
     ],
 
 ];
