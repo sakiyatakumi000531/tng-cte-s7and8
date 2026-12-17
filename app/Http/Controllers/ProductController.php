@@ -37,8 +37,8 @@ class ProductController extends Controller
      * 商品新規登録(入力)
      */
     public function create() {
-        // 新規登録なので、すべてのメーカーを取得
-        $companies = Company::all();
+        // メーカー名のセレクトボックスのリスト用のデータを取得する
+        $companies = Company::getSelectBox();
 
         return view('products.create', compact('companies'));
         // 上記と下記は同義
@@ -75,8 +75,8 @@ class ProductController extends Controller
         // 指定されたIDで商品を検索。なれけば404ページを表示
         $product = Product::findOrFail($id);
 
-        // セレクトボックス用に全メーカーを取得
-        $companies = Company::all();
+        // メーカー名のセレクトボックスのリスト用のデータを取得する
+        $companies = Company::getSelectBox();
 
         return view('products.edit', [
             'product'       => $product,
