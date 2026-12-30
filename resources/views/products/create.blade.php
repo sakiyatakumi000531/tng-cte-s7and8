@@ -1,4 +1,4 @@
-@extends('layouts.s7and8app')
+@extends('layouts.app')
 
 @section('js')
     @vite(['resources/js/create-confirm.js'])

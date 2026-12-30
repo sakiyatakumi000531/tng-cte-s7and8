@@ -1,4 +1,4 @@
-@extends('layouts.s7and8app')
+@extends('layouts.app')
 
 @section('js')
     {{-- @vite はデフォルトで ES Modules が有効 --}}

@@ -1,4 +1,4 @@
-@extends('layouts.s7and8app')
+@extends('layouts.app')
 
 @section('title', '商品情報編集画面')
 
