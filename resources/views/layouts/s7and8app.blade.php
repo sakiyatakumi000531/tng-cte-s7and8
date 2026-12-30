@@ -13,8 +13,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@100..900&display=swap" rel="stylesheet">
 
-    {{-- 全ページ共通のCSS --}}
-    <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    {{-- @vite ディレクティブでエントリーポイントを指定(jQuery を内包) --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- ページ固有のCSS --}}
     @yield('css')
